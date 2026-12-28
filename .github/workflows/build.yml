@@ -27,13 +27,11 @@ jobs:
       - name: Build
         run: ./gradlew build --no-daemon
 
-      - name: List Minecraft class names
+      - name: Show method signatures
         if: always()
         run: |
-          for j in $(find ~/.gradle -name "*.jar" | grep -i minecraft | head -5); do
-            echo "== $j"
-            unzip -l "$j" | grep -iE "DrawContext|GuiGraphics|HandledScreen|/Screen\.class|TextRenderer|ButtonWidget|Button\.class" | head -40
-          done
+          JAR=$(find ~/.gradle/caches/fabric-loom/26.2 -name "minecraft-merged.jar" | head -1)
+          javap -p -cp "$JAR" net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.screens.Screen net.minecraft.client.gui.components.Button
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
