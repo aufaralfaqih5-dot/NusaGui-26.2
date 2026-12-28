@@ -27,12 +27,12 @@ jobs:
       - name: Build
         run: ./gradlew build --no-daemon
 
-      - name: Show more signatures
+      - name: Show keybind API
         if: always()
         run: |
-          JAR=$(find ~/.gradle/caches/fabric-loom/26.2 -name "minecraft-merged.jar" | head -1)
-          javap -p -cp "$JAR" 'net.minecraft.client.gui.components.Button$Builder'
-          javap -p -cp "$JAR" net.minecraft.client.Minecraft | grep -E "setScreen|Gui"
+          CP=$(find ~/.gradle -name "*.jar" | tr '\n' ':')
+          javap -p -cp "$CP" net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper 2>&1 | head -40
+          javap -p -cp "$CP" net.minecraft.client.KeyMapping 2>&1 | head -40
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
