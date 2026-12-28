@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
           java-version: '25'
@@ -26,6 +26,14 @@ jobs:
 
       - name: Build
         run: ./gradlew build --no-daemon
+
+      - name: List Minecraft class names
+        if: always()
+        run: |
+          for j in $(find ~/.gradle -name "*.jar" | grep -i minecraft | head -5); do
+            echo "== $j"
+            unzip -l "$j" | grep -iE "DrawContext|GuiGraphics|HandledScreen|/Screen\.class|TextRenderer|ButtonWidget|Button\.class" | head -40
+          done
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
