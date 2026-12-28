@@ -27,11 +27,12 @@ jobs:
       - name: Build
         run: ./gradlew build --no-daemon
 
-      - name: Show method signatures
+      - name: Show more signatures
         if: always()
         run: |
           JAR=$(find ~/.gradle/caches/fabric-loom/26.2 -name "minecraft-merged.jar" | head -1)
-          javap -p -cp "$JAR" net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.screens.Screen net.minecraft.client.gui.components.Button
+          javap -p -cp "$JAR" 'net.minecraft.client.gui.components.Button$Builder'
+          javap -p -cp "$JAR" net.minecraft.client.Minecraft | grep -E "setScreen|Gui"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
