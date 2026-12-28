@@ -27,12 +27,13 @@ jobs:
       - name: Build
         run: ./gradlew build --no-daemon
 
-      - name: Show keybind API
+      - name: Show keybind details
         if: always()
         run: |
           CP=$(find ~/.gradle -name "*.jar" | tr '\n' ':')
-          javap -p -cp "$CP" net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper 2>&1 | head -40
-          javap -p -cp "$CP" net.minecraft.client.KeyMapping 2>&1 | head -40
+          javap -p -cp "$CP" 'net.minecraft.client.KeyMapping$Category' 2>&1 | head -30
+          javap -p -cp "$CP" 'com.mojang.blaze3d.platform.InputConstants$Type' 2>&1 | head -30
+          javap -p -cp "$CP" net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents 2>&1 | head -30
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
